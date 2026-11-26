@@ -1,6 +1,8 @@
 # Task: Flashcards with spaced repetition (Leitner boxes)
 
-This task is harder than the earlier ones in two ways. A pure scheduling rule has to be driven by an injected clock, and a background worker needs manual DI, which has no ViewModel factory to lean on.
+This task is harder than the earlier ones in two ways.
+A pure scheduling rule has to be driven by an injected clock, and a background worker needs manual DI, 
+which has no ViewModel factory to lean on.
 
 ## The app
 
@@ -12,7 +14,7 @@ This task is harder than the earlier ones in two ways. A pure scheduling rule ha
 - See decks, each with its "due now" count.
 - Open a deck to add and delete cards.
 - Start a study session for a deck. It shows one due card at a time. The user reveals the back, then taps Correct or Wrong.
-- Correct moves the card up one box, to a maximum of 5. Wrong sends it back to box 1.
+- Correct moves the card up one box, to a maximum of 5. Wrong sends in box 1, 2 ,3 it is sent to box 1. Wrong in box 4, 5 it is sent in box 2
 - A card's next due time is now plus the interval for its new box: 1 day, 2 days, 4 days, 8 days, 16 days.
 - See a summary at the end of a session: how many correct, how many wrong, and how many cards are left due.
 - Get one daily notification at a fixed hour saying how many cards are due.
@@ -28,6 +30,12 @@ This task is harder than the earlier ones in two ways. A pure scheduling rule ha
 6. `CardDao.updateSchedule(cardId, box, dueAt)`.
 7. A `DeckWithDueCount` projection class, and a DAO query that returns it for all decks in one pass.
 8. `AppDatabase` at version 1 with both DAOs.
+
+How to check your understanding
+Write the DAO test with three decks: 
+one with due cards, one with only future cards, and one empty.  
+All three should appear, with counts of, say, 2, 0 and 0. 
+Then insert cards exactly on the boundary time to confirm that "at now" counts as due.
 
 **Domain layer (plain Kotlin, no Android imports)**
 9. A `Clock` interface with `now(): Long`, a `SystemClock` implementation, and `FakeClock` in the test sources.
@@ -90,5 +98,3 @@ This task is harder than the earlier ones in two ways. A pure scheduling rule ha
 - All 38 items are checked.
 - All tests pass.
 - Every layer is wired from `AppContainerImpl` and nowhere else.
-
-Paste any layer you're unsure about when you're done, and I'll review it.
