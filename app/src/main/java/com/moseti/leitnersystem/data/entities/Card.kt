@@ -22,8 +22,8 @@ data class Card(
     @PrimaryKey
     val cardId: String,
     val deckId: String,
-    val isFront: Boolean,
-    val isBack: Boolean,
+    val front: String,
+    val back: String,
     val box: BoxNumber = BoxNumber.ONE,
     val dueAt: Long
 )
